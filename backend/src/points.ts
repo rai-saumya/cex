@@ -23,7 +23,6 @@ export function getHistory(userId: number, limit = 50): PointsEntry[] {
   return stmts.getPointsHistory.all({ $userId: userId, $limit: limit }) as PointsEntry[];
 }
 
-// Simple, transparent earn rules — not meant to be a real points economy, just enough to be real.
 export const EARN_RULES = {
   tradeUsd: { perUsd: 10, points: 1, label: "1 BP per $10 traded" },
   deposit: { perUsd: 100, points: 1, label: "1 BP per $100 deposited" },

@@ -14,7 +14,7 @@ export type Stats24h = {
 };
 
 const CANDLE_MS = 60_000;
-const BACKFILL_CANDLES = 1440; // 24h of 1-minute candles
+const BACKFILL_CANDLES = 1440; 
 
 type Listener = (symbol: string, event: { type: "candle" | "trade"; data: unknown }) => void;
 
@@ -32,13 +32,8 @@ class MarketEngine {
     const [mostRecent] = stmts.getCandles.all({ $pair: symbol, $limit: 1 }) as Candle[];
 
     if (mostRecent) {
-      // Resume from whatever we already have. Never re-run the seed loop over existing
-      // rows here: upsertCandle's ON CONFLICT only updates high/low/close/volume, not open,
-      // so re-seeding a time slot that already exists would silently stitch together a
-      // stale `open` with a freshly-rolled `close` from an unrelated random walk — producing
-      // candles with a huge, nonsensical high/low spread. Any gap since the last tick (the
-      // server was stopped, or this is a hot-reload after idle time) is bridged forward
-      // from the last known close instead, which only ever inserts *new* time slots.
+      
+      
       let last = mostRecent.close;
       const bridgeStart = Math.max(mostRecent.time + CANDLE_MS, floor - BACKFILL_CANDLES * CANDLE_MS);
       for (let time = bridgeStart; time < floor; time += CANDLE_MS) {
@@ -57,7 +52,7 @@ class MarketEngine {
       return;
     }
 
-    // True cold start: this symbol has never been seeded before.
+    
     let last = basePrice * (1 + (Math.random() - 0.5) * 0.02);
     for (let i = BACKFILL_CANDLES - 1; i >= 1; i--) {
       const time = floor - i * CANDLE_MS;

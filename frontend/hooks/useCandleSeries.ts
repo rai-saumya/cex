@@ -31,7 +31,6 @@ export function useCandleSeries(symbols: string[], limit: number) {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, limit]);
 
   return { series, loading };

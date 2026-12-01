@@ -9,8 +9,6 @@ export function useMarket(pair: string, candleLimit = 180) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Candles are refetched whenever the requested window size changes (e.g. the
-  // timeframe buttons), independent of the trades/orderbook/websocket subscription below.
   useEffect(() => {
     let cancelled = false;
     setLoading(true);

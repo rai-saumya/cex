@@ -109,7 +109,6 @@ export function TradeView({
     if (tabSymbols.length > 0 && !tabSymbols.includes(pair)) {
       onSelectPair(tabSymbols[0]!);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [market, category, pair, tabSymbols.join(",")]);
   const [base, quote] = pair.split("/");
   const isFavorite = favorites.includes(pair);
